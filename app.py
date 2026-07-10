@@ -122,7 +122,18 @@ with tab2:
     if batch_file:
         df_batch = pd.read_csv(batch_file, encoding='utf-8', sep=',')
         
-        # Copia e renomeia as colunas usando o dicionário mapeador
+        # 1. Correção crucial: Forçar as colunas de Empeno e Torção a virarem números
+        # Caso o arquivo novo venha com o formato "object" (texto) por causa de sujeiras
+        colunas_sujas = [
+            'Empeno Base Curta(mm)', 'Empeno Base Longa(mm)', 
+            'Torção Base Curta(mm)', 'Torção Base Longa(mm)'
+        ]
+        for col in colunas_sujas:
+            if col in df_batch.columns:
+                df_batch[col] = df_batch[col].astype(str).str.replace(',', '.').str.strip()
+                df_batch[col] = pd.to_numeric(df_batch[col], errors='coerce')
+        
+        # 2. Copia e renomeia as colunas usando o dicionário mapeador
         df_mapped = df_batch.rename(columns=column_map)
         
         # Colunas e ordem exatas que o modelo exige
