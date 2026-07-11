@@ -109,20 +109,20 @@ with tab1:
             st.write("### 📈 Probabilidade por Categoria")
             st.bar_chart(prob_df.set_index('Condição'))
         else:
-            st.error("Erro: Modelo não carregado. Certifique-se de que o ficheiro 'model.pkl' está no mesmo diretório.")
+            st.error("Erro: Modelo não carregado. Certifique-se de que o arquivo 'model.pkl' está no mesmo diretório.")
 
 
 # --- ABA 2: SUBIR CSV (LOTE) ---
 with tab2:
-    st.subheader("Carregar Ficheiro de Inspeção")
-    st.info("O ficheiro CSV deve conter as colunas de medição bruta recolhidas em campo (KM, Bitola, etc).")
+    st.subheader("Carregar arquivo de Inspeção")
+    st.info("O arquivo CSV deve conter as colunas de medição bruta recolhidas em campo (KM, Bitola, etc).")
     
-    batch_file = st.file_uploader("Selecione o ficheiro de medição (.csv)", type=["csv"])
+    batch_file = st.file_uploader("Selecione o arquivo de medição (.csv)", type=["csv"])
     
     if batch_file:
         df_batch = pd.read_csv(batch_file, encoding='utf-8', sep=',')
         
-        # 1. Correção crucial: Forçar as colunas de Empeno e Torção a virarem números
+        # 1. Forçar as colunas de Empeno e Torção a virarem números
         # Caso o arquivo novo venha com o formato "object" (texto) por causa de sujeiras
         colunas_sujas = [
             'Empeno Base Curta(mm)', 'Empeno Base Longa(mm)', 
@@ -148,7 +148,7 @@ with tab2:
         missing_features = [f for f in features_modelo if f not in df_mapped.columns]
         
         if missing_features:
-            st.error(f"Erro: O ficheiro enviado não possui todas as colunas necessárias. Colunas em falta: {missing_features}")
+            st.error(f"Erro: O arquivo enviado não possui todas as colunas necessárias. Colunas em falta: {missing_features}")
         else:
             # Filtra apenas as colunas necessárias para o modelo
             df_clean = df_mapped[features_modelo].copy()
@@ -205,7 +205,6 @@ with tab2:
                     
                 except Exception as e:
                     st.error(f"Erro no processamento interno do modelo. Detalhe: {e}")
-
 
 # --- EXPANDER: IMPORTÂNCIA DE VARIÁVEIS ---
 with st.container():
