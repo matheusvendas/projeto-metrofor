@@ -92,6 +92,23 @@ Os valores de direção curva podem ser:
 - Esquerda
 - Direita
 
+  ## Dicionario das Variáveis
+| Variável | Tipo/Unidade | Descrição |
+| :--- | :--- | :--- |
+| `km` | Numérico | Ponto quilométrico (localização) onde a medição foi realizada na via. |
+| `velocidade(km/h)` | km/h | Velocidade do veículo/trem de inspeção no momento da coleta do dado. |
+| `bitola(mm)` | mm | Distância entre as faces internas das cabeças dos dois trilhos. |
+| `variação_bitola(mm)` | mm | Desvio ou taxa de variação da bitola em relação ao valor nominal da via. |
+| `super_elevação(mm)` | mm | Diferença de nível (altura) entre o trilho externo e o trilho interno em uma curva. |
+| `empeno_base_curta(mm)` | mm | Distorção do nivelamento transversal medida em uma distância curta (geralmente ~3m). |
+| `empeno_base_longa(mm)` | mm | Distorção do nivelamento transversal medida em uma distância longa (geralmente ~10m a 20m). |
+| `torção_base_curta(mm)` | mm | Taxa de variação do nivelamento transversal por unidade de comprimento em base curta. |
+| `torção_base_longa(mm)` | mm | Taxa de variação do nivelamento transversal por unidade de comprimento em base longa. |
+| `flecha(mm)` | mm | Medida do desvio horizontal (versine) medida a partir do centro de uma corda (usada para checar curvas). |
+| `alinhamento(mm)` | mm | Desvio horizontal dos trilhos em relação ao alinhamento geométrico teórico da via. |
+| `temperatura(ºc)` | ºC | Temperatura ambiente ou do próprio trilho no momento da medição. |
+| `direção_curva` | Categórico | Identificador da geometria do trecho (Ex: Direita, Esquerda ou Tangente/Reta). |
+
 ## Observações
 
 - Se o arquivo [model.pkl](model.pkl) não estiver presente, a aplicação pode solicitar o upload manual de um modelo treinado no formato `.pkl`.
